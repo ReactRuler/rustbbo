@@ -3,6 +3,7 @@ use super::super::parts::{self, Mood, Push, Words};
 use super::super::shelf::Condition;
 use super::super::shop::List;
 use super::{Content, Sight};
+use crate::additions::PRESETS_ICON;
 
 impl Sight<'_> {
     pub(super) fn installed(&self) -> Content {
@@ -14,6 +15,11 @@ impl Sight<'_> {
             let detail = if is_for_developers { texts.no_plugins_detail } else { "" };
             content.elements.push(parts::empty(texts.no_plugins, detail, [vec![look], self.folder_button()].concat()));
         }
+        if !self.shelf.records.is_without_presets {
+            content.on.push(Click::SwitchPresets.name());
+        }
+        let words = Words::titled(texts.presets).note(texts.presets_from, Mood::Calm).detail(texts.presets_detail);
+        content.elements.push(parts::card(&Click::Presets, PRESETS_ICON, words, vec![parts::switch(&Click::SwitchPresets)]));
         for installed in self.shelf.installed() {
             let (note, mood) = self.note(installed);
             let Some(summary) = &installed.summary else {

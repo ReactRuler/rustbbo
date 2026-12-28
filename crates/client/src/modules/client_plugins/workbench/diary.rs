@@ -9,11 +9,11 @@ use plugins::events::Event;
 use plugins::message::{Input, Output};
 use plugins::ui::Change;
 
+use crate::additions::Effort;
 use crate::modules::client_demo::rehearsal::TERMINAL;
 
 const MOST_ENTRIES: usize = 600;
 const LONGEST: usize = 260;
-const SECOND: f64 = 1.0;
 const CANCELLED: &str = "cancelled";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -49,24 +49,6 @@ pub struct Entry {
     pub answer: String,
     pub took: Duration,
     pub times: u32,
-}
-
-#[derive(Debug, Clone, Copy, Default, PartialEq)]
-pub struct Effort {
-    since: f64,
-    now: Duration,
-    pub last_second: Duration,
-    pub longest: Duration,
-}
-
-impl Effort {
-    fn add(&mut self, now: f64, took: Duration) {
-        if now - self.since >= SECOND {
-            (self.since, self.last_second, self.now) = (now, self.now, Duration::ZERO);
-        }
-        self.now += took;
-        self.longest = self.longest.max(took);
-    }
 }
 
 #[derive(Debug, Default)]

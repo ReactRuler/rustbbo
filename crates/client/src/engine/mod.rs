@@ -115,6 +115,7 @@ impl Engine {
             placing_class: String::new(),
             placing_look: crate::host::CarriedLook::default(),
             purchase_ghost: None,
+            preset_ghost: None,
             menus_minimized: false,
             social: Default::default(),
             hud: Default::default(),
@@ -608,6 +609,8 @@ impl Engine {
         self.state.capture.run(renderer, &self.list, &self.state.screen);
         self.state.stats.record(Phase::Compose, start);
         self.state.stats.rank_modules(self.modules.costs());
+        let costs = self.modules.last_costs().map(|(name, cost)| (name, cost.total()));
+        self.state.additions.count_frame(self.modules.bus.time, costs);
         renderer.time_passes(if self.state.is_on(Switch::Performance) { Timing::On } else { Timing::Off });
         let stats = &mut self.state.stats;
         stats.fps = stats.fps * 0.95 + (1.0 / dt.max(1e-4)) * 0.05;

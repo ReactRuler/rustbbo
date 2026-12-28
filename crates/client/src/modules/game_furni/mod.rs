@@ -35,6 +35,7 @@ mod pickup;
 mod picture;
 pub mod placeholder;
 pub mod present;
+mod preset_ghosts;
 pub mod recolor;
 mod registry;
 pub mod rent_confirmation;
@@ -96,6 +97,7 @@ const DIALOGS: &[&str] = &[
 #[derive(Default)]
 pub struct FurniLayer {
     visualizer: Visualizer,
+    preset_ghosts: preset_ghosts::PresetGhosts,
     layers: Vec<Layer>,
     pieces: Vec<PlacedPiece>,
     removals: Vec<(f64, ObjectRemove)>,

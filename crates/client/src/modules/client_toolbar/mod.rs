@@ -136,7 +136,7 @@ impl Toolbar {
         }
         let (Some(bar), Some(boot)) = (self.bar.as_mut(), ctx.state.boot.clone()) else { return };
         self.additions = revision;
-        bar.set_additions(ctx.state.additions.toolbar.icons(), &boot.content.ui.unseen_counter.root);
+        bar.set_additions(&ctx.state.additions.toolbar.shown(), &boot.content.ui.unseen_counter.root);
         bar.set_state(Self::state(ctx));
         crate::windows::autosize(&mut bar.bar, &boot.content.ui, &mut ctx.state.text);
     }

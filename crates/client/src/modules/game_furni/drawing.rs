@@ -1,5 +1,6 @@
 use assets::furni::{FurniModel, Visualization};
 use assets::gamedata::{base_class, color_index};
+use platform::clock::Instant;
 use render::{Caster, Shape, Surface};
 use room::furni::{FurniState, StillExtras, cuboid, gift, pushable};
 
@@ -313,6 +314,24 @@ impl FurniLayer {
             self.visualizer.layers_with(content.kind, &content.loaded.library, scale, &look, extras, &mut self.layers);
             crate::scene::placement::fade(&mut self.layers);
             frame.painter.layers(sheet, [sx as f32 + center[0], sy as f32 + center[1]], depth, &self.layers, None);
+        }
+        match state.preset_ghost.as_ref() {
+            None => self.preset_ghosts.forget(),
+            Some(ghost) => {
+                let start = Instant::now();
+                self.preset_ghosts.follow(ghost, scale);
+                for (index, furni) in ghost.furni.iter().enumerate() {
+                    let location = ghost.at + furni.offset;
+                    if view.room_tile_height(location.x as i32, location.y as i32).is_none() {
+                        continue;
+                    }
+                    let look = self.preset_ghosts.look(index, furni, &mut state.assets, &boot.gamedata, &mut self.visualizer);
+                    if let (Some((sheet, layers)), Some((sx, sy, depth))) = (look, view.screen(location)) {
+                        frame.painter.layers(*sheet, [sx as f32 + center[0], sy as f32 + center[1]], depth, layers, None);
+                    }
+                }
+                state.additions.presets_elsewhere += start.elapsed();
+            }
         }
         let mut high_scores = std::mem::take(&mut self.high_scores);
         for (id, show) in high_scores.drain(..) {

@@ -1,3 +1,5 @@
+use std::rc::Rc;
+
 use glam::DVec3;
 use room::furni::Layer;
 use room::scene::WallSpot;
@@ -34,6 +36,24 @@ pub struct PurchaseGhost {
     pub class: String,
     pub look: CarriedLook,
     pub spot: PurchaseSpot,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct GhostFurni {
+    pub class: String,
+    pub offset: DVec3,
+    pub direction: i32,
+    pub state: i32,
+}
+
+#[derive(Debug, Clone)]
+pub struct PresetGhost {
+    pub furni: Rc<[GhostFurni]>,
+    pub at: DVec3,
+}
+
+pub fn degrees(wire_direction: i32) -> i32 {
+    wire_direction.rem_euclid(8) * DEGREES_PER_DIRECTION
 }
 
 pub fn wire_direction(degrees: i32) -> i32 {

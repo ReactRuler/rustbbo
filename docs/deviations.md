@@ -852,6 +852,28 @@ The reference has no plugins, so everything about them is ours (`docs/plugins.md
 - **Reference**: no hotel has those twenty texts (`avatareditor.name.*`), so they are read in English everywhere.
 - **Code**: `game_name_change::translations`.
 
+### Presets of furni and wired
+
+- **Here**: `:presets` opens a window that saves an area of a room, or the whole room, to a file, and builds it again in another
+  room: the furni with their heights, turns and states, the settings of the wired with their furni and variables, the
+  backgrounds and the painted blocks. The furni come from the inventory, from the Builders Club or from both. Building needs a
+  stacking tile in the room, the rights of the room, and those of the wired for the settings of the wired. `:ip`, `:ep` and `:abort`
+  do the same from the chat.
+  An icon beside the camera opens the window too, and the list of installed plugins has a card to turn it all off. While the place
+  is chosen, the whole preset is drawn there as a ghost. The furni first drop on a tile that can be chosen for each room.
+  The window lists the furni with their icons and draws the whole preset, which can be moved and enlarged. Its settings choose the
+  size of the stacking tile, the pauses after placing, moving and saving a wired, and how often the places are checked.
+  Each build has a log: what drops, what moves, each wired that is set up and what the hotel refuses. The window shows it, the console
+  has it too, and it is kept as a text file in the folder `presets-logs` beside `presets`, the last thirty. When the hotel says that the
+  room is full, or refuses many furni in a row, nothing more is placed.
+  The developer window shows how much time the presets take, beside the plugins.
+- **Reference**: it has nothing like it.
+- **Files**: one `.json` for each preset in the folder `presets` inside the one of the plugins, or in folders inside it, which the
+  window shows as a tree. Saving with a name that is there replaces that preset. The format is the one other
+  tools already use, so their files work here and the other way around.
+- **While it works**: nothing else can move, place, pick up or use furni, and the windows of the wired it reads stay closed.
+- **Code**: `game_presets`. Each job is a script that waits by the clock of the client (`script.rs`).
+
 ## Under test
 
 ### The hotel is not told about the focus

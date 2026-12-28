@@ -3,7 +3,8 @@ use plugins::events::EventKind;
 use plugins::ui::Ui;
 
 use super::cues::{Source, source};
-use super::diary::{Diary, Effort, Entry, Topic};
+use super::diary::{Diary, Entry, Topic};
+use crate::additions::{BuiltIn, Effort};
 use crate::modules::client_demo::rehearsal::Cue;
 
 const HEIGHT: u32 = 230;
@@ -67,7 +68,7 @@ impl Panel {
         is_wanted && (wanted.is_empty() || has(&entry.text) || has(&entry.plugin) || has(&entry.answer))
     }
 
-    pub fn draw(&mut self, ui: &mut Ui, diary: &Diary, reports: &[Report]) -> Option<Request> {
+    pub fn draw(&mut self, ui: &mut Ui, diary: &Diary, reports: &[Report], built_in: &[BuiltIn]) -> Option<Request> {
         let mut request = None;
         ui.tab("What happens", |ui| self.happenings(ui, diary));
         if self.is_in_demo {
@@ -76,6 +77,9 @@ impl Panel {
         ui.tab("Plugins", |ui| {
             for report in reports {
                 ui.group(format!("{} {}", report.id, report.version), |ui| state(ui, report));
+            }
+            for built_in in built_in {
+                ui.group(built_in.name, |ui| own_state(ui, built_in));
             }
             if ui.button("Everything a plugin can name").tip("The sounds, keys, bubbles and the rest, to look for their name").clicked() {
                 request = Some(Request::Catalogue);
@@ -145,8 +149,21 @@ fn state(ui: &mut Ui, report: &Report) {
         Some(why) => _ = ui.text(format!("Paused: {why}")).color(Color::RED),
         None => _ = ui.text(format!("Running, with {} KB", memory.div_ceil(1024))),
     }
+    times(ui, effort, "time");
+}
+
+fn own_state(ui: &mut Ui, built_in: &BuiltIn) {
+    if built_in.is_on {
+        ui.text("Running, built into the client");
+        times(ui, &built_in.effort, "frame");
+    } else {
+        ui.text("Turned off").small();
+    }
+}
+
+fn times(ui: &mut Ui, effort: &Effort, longest_of: &str) {
     let (second, longest) = (millis(effort.last_second), millis(effort.longest));
-    let text = ui.text(format!("{second:.2} ms in the last second, {longest:.2} ms the longest time")).small();
+    let text = ui.text(format!("{second:.2} ms in the last second, {longest:.2} ms the longest {longest_of}")).small();
     if longest > SLOW_MILLIS {
         text.color(Color::RED);
     }
@@ -171,11 +188,21 @@ mod tests {
         diary.log("clock", "rang", 2.0);
         let mut panel = Panel { filter: "WALK".into(), ..Panel::default() };
         let (mut memory, reports) = (Memory::default(), []);
-        let mut drawn = |panel: &mut Panel| texts(&Ui::draw(&mut memory, None, |ui| _ = panel.draw(ui, &diary, &reports)));
+        let mut drawn = |panel: &mut Panel| texts(&Ui::draw(&mut memory, None, |ui| _ = panel.draw(ui, &diary, &reports, &[])));
         assert_eq!(drawn(&mut panel), ["1.0  statue  walked to 4"]);
         panel.filter.clear();
         assert_eq!(drawn(&mut panel).len(), 2);
         panel.shown[0] = false;
         assert_eq!(drawn(&mut panel).len(), 1);
+    }
+
+    #[test]
+    fn what_comes_with_the_client_says_its_time_or_that_it_is_off() {
+        let mut effort = Effort::default();
+        effort.add(1.0, std::time::Duration::from_micros(1_500));
+        effort.add(2.0, std::time::Duration::from_micros(500));
+        let built_in = [BuiltIn { name: "Presets", is_on: true, effort }, BuiltIn { name: "Presets", is_on: false, effort }];
+        let drawn = texts(&Ui::draw(&mut Memory::default(), None, |ui| built_in.iter().for_each(|built_in| own_state(ui, built_in))));
+        assert_eq!(drawn, ["Running, built into the client", "1.50 ms in the last second, 1.50 ms the longest frame", "Turned off"]);
     }
 }

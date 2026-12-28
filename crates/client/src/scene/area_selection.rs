@@ -27,6 +27,7 @@ pub enum Highlight {
 pub enum Owner {
     AreaHide,
     WiredEditor,
+    Presets,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

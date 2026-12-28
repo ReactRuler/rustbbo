@@ -89,11 +89,10 @@ impl<'a> Sight<'a> {
 
     fn count(&self) -> String {
         let installed = self.shelf.installed();
-        if installed.is_empty() {
-            return String::new();
-        }
         let on = installed.iter().filter(|installed| self.shelf.condition(installed) == Condition::On).count();
-        self.texts.installed_count.fill_param("on", &on.to_string()).fill_param("all", &installed.len().to_string())
+        let records = &self.shelf.records;
+        let on = on + usize::from(!records.is_without_presets);
+        self.texts.installed_count.fill_param("on", &on.to_string()).fill_param("all", &(installed.len() + 1).to_string())
     }
 
     pub fn summary(&self, page: &Page) -> String {
@@ -416,6 +415,19 @@ mod tests {
         assert!(page("night-light").contains("Write :glow in the chat"));
         let summaries = ["bell", "night-light"].map(|id| with_sight(&shelf, |sight| sight.summary(&Page::Plugin(id.into()))));
         assert_eq!(summaries, [texts.no_author, "by Pip"]);
+    }
+
+    #[test]
+    fn what_comes_with_the_client_is_listed_and_counted() {
+        let mut shelf = shelf([summary("bell", &[]), summary("night-light", &[])]);
+        let told = |shelf: &Shelf| {
+            let look = |sight: &Sight| (sight.summary(&Page::Installed), sight.installed().on.contains(&Click::SwitchPresets.name()));
+            with_sight(shelf, look)
+        };
+        assert_eq!(told(&shelf), ("Turned on: 3 of 3".into(), true));
+        assert_eq!(with_sight(&shelf, |sight| cards(&sight.installed()))[0], Click::Presets.name());
+        shelf.records.is_without_presets = true;
+        assert_eq!(told(&shelf), ("Turned on: 2 of 3".into(), false));
     }
 
     #[test]

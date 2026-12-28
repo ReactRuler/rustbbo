@@ -5,7 +5,7 @@ use super::pages::{Page, categories};
 use super::question::{Answer, Asked, Question, Words};
 use super::shop::Shop;
 use super::{Binding, Manager, NAME, Order, SEARCH, Shown, Summary, look, texts};
-use crate::additions::CATALOGUE_LINK;
+use crate::additions::{CATALOGUE_LINK, PRESETS_LINK};
 use crate::host::{Ctx, Event, Focus};
 use crate::windows::{drop_list, dropdown, panel};
 
@@ -57,6 +57,8 @@ impl Manager {
             Click::LookDaily => return Some(Order::LookDaily),
             Click::Develop => return Some(Order::Develop),
             Click::Workbench => return Some(Order::Workbench),
+            Click::Presets => ctx.emit(Event::ClientLink(PRESETS_LINK.into())),
+            Click::SwitchPresets => return Some(Order::SwitchPresets),
             Click::Search => ctx.state.focus = Some(Focus::new(NAME, SEARCH, self.search.clone())),
             Click::Categories => self.open_categories(ctx),
             Click::PreviousPicture => self.gallery.previous(),

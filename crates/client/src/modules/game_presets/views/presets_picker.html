@@ -1,0 +1,30 @@
+<ui-window theme="classic" id="presets_picker" class="absolute skin-3" title="Presets" draggable margin_bottom="1" margin_left="1" margin_right="1" margin_top="33">
+  <span id="picker_text" class="skin-3 wrap" params="use_parent_graphic_context" multiline="true"/>
+  <button id="stop_button" class="skin-3 button-shiny-regular" params="input_event_processor use_parent_graphic_context"></button>
+</ui-window>
+
+<style>
+#presets_picker {
+  width: 380px;
+  height: 108px;
+  --color: #418db0ff;
+}
+
+#picker_text {
+  left: 12px;
+  top: 10px;
+  width: 256px;
+  height: 54px;
+  font-size: 12px;
+  color: #000000;
+}
+
+#stop_button {
+  left: 278px;
+  top: 12px;
+  width: 88px;
+  height: 28px;
+  min-width: 88px;
+  max-width: 88px;
+}
+</style>

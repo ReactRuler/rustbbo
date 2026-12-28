@@ -43,6 +43,7 @@ pub mod game_nux;
 pub mod game_offers;
 pub mod game_pet;
 pub mod game_phone;
+pub mod game_presets;
 pub mod game_purse;
 pub mod game_quests;
 pub mod game_room;
@@ -251,5 +252,5 @@ pub fn register(modules: &mut Modules) {
         .register::<game_furni::external_image::WallPhotos>()
         .register::<game_camera::Camera>()
         .register::<game_camera::thumbnail::RoomThumbnailCamera>();
-    modules.register::<client_plugins::Plugins>().register::<client_plugins::catalogue::Catalogue>();
+    modules.register::<client_plugins::Plugins>().register::<client_plugins::catalogue::Catalogue>().register::<game_presets::Presets>();
 }

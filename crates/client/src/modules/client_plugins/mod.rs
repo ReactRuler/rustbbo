@@ -248,6 +248,7 @@ impl Module<Client> for Plugins {
         self.folder.clone_from(&settings.plugins_dir);
         let trust = if settings.writes_plugins { Trust::Given } else { Trust::OfThePlayer };
         self.shelf = Shelf::load(&RecordPlaces::of(settings), trust);
+        ctx.state.additions.is_without_presets = self.shelf.records.is_without_presets;
         self.shop = Shop::open(&settings.variables);
         let trust = self.shelf.trust();
         self.files = self.folder.clone().map(|folder| Files::open(folder, trust)).unwrap_or_default();

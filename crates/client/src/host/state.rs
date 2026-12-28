@@ -70,6 +70,7 @@ pub struct State {
     pub placing_class: String,
     pub placing_look: super::CarriedLook,
     pub purchase_ghost: Option<crate::scene::placement::PurchaseGhost>,
+    pub preset_ghost: Option<crate::scene::placement::PresetGhost>,
     pub menus_minimized: bool,
     pub social: crate::session::social::Social,
     pub badge_limits: crate::session::badges::PointLimits,

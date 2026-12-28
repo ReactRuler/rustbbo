@@ -10,6 +10,7 @@ pub struct ToolbarAddition {
 #[derive(Debug, Default)]
 pub struct ToolbarAdditions {
     icons: Vec<ToolbarAddition>,
+    presets: Option<ToolbarAddition>,
     revision: u32,
 }
 
@@ -19,6 +20,17 @@ impl ToolbarAdditions {
             self.icons = icons;
             self.revision += 1;
         }
+    }
+
+    pub fn set_presets(&mut self, icon: Option<ToolbarAddition>) {
+        if self.presets != icon {
+            self.presets = icon;
+            self.revision += 1;
+        }
+    }
+
+    pub fn shown(&self) -> Vec<ToolbarAddition> {
+        self.presets.iter().chain(&self.icons).cloned().collect()
     }
 
     pub fn icons(&self) -> &[ToolbarAddition] {

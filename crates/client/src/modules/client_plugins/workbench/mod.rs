@@ -214,12 +214,13 @@ impl Workbench {
 
     fn widgets(&mut self, ctx: &mut Ctx, running: &[Running], touch: Option<Touch>) -> Vec<Widget> {
         let reports = self.reports(running);
+        let built_in = ctx.state.additions.built_in();
         let mut request = None;
         let Self { panel, memory, diary, .. } = self;
         if touch.is_some() {
-            Ui::draw(memory, touch, |ui| request = panel.draw(ui, diary, &reports));
+            Ui::draw(memory, touch, |ui| request = panel.draw(ui, diary, &reports, &built_in));
         }
-        let widgets = Ui::draw(memory, None, |ui| _ = panel.draw(ui, diary, &reports));
+        let widgets = Ui::draw(memory, None, |ui| _ = panel.draw(ui, diary, &reports, &built_in));
         match request {
             Some(Request::Rehearse(line)) => self.rehearse(ctx, line.trim()),
             Some(Request::Catalogue) => ctx.emit(Event::ClientLink(CATALOGUE_LINK.into())),

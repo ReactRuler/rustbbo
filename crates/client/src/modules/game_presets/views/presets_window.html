@@ -1,0 +1,462 @@
+<ui-window theme="classic" id="presets_window" class="absolute skin-3" title="Presets" draggable margin_bottom="1" margin_left="1" margin_right="1" margin_top="33">
+  <span id="search_label" class="skin-3 weight-bold label" params="use_parent_graphic_context"></span>
+  <ui-border id="search_box" class="skin-3 field" params="use_parent_graphic_context">
+    <input id="presets_search" class="skin-3" max_chars="60" params="input_event_processor use_parent_graphic_context"/>
+  </ui-border>
+  <ui-border id="preset_box" class="skin-15 panel" params="use_parent_graphic_context">
+    <ui-scrollable-itemlist-vertical id="presets" class="skin-100" params="use_parent_graphic_context" spacing="0"/>
+  </ui-border>
+  <span id="preset_name" class="skin-3 weight-bold label" params="use_parent_graphic_context" overflow_replace="..."/>
+  <ui-region id="name_region" params="input_event_processor use_parent_graphic_context"/>
+  <button id="log_button" class="skin-3 button-shiny-regular" params="input_event_processor use_parent_graphic_context"></button>
+  <span id="preset_facts" class="skin-3 small" params="use_parent_graphic_context" overflow_replace="..."/>
+  <ui-container-button id="settings_button" class="skin-7" params="input_event_processor use_parent_graphic_context">
+    <img name="settings_icon" src="wired_chests_gear_icon" class="skin-3" tags="#icon" params="use_parent_graphic_context" etching_color="0x48000000" fit_size_to_contents="true" stretched_x="false" stretched_y="false"/>
+  </ui-container-button>
+  <span id="folder_label" class="skin-3 small" params="use_parent_graphic_context"></span>
+  <select id="folder_menu" class="skin-3" params="input_event_processor use_parent_graphic_context"/>
+  <ui-border id="folder_box" class="skin-3 field" params="use_parent_graphic_context" hidden>
+    <input id="folder_name" class="skin-3" max_chars="80" params="input_event_processor use_parent_graphic_context"/>
+  </ui-border>
+  <ui-border id="need_box" class="skin-15 panel" params="use_parent_graphic_context">
+    <ui-scrollable-itemlist-vertical id="needs" class="skin-100" params="use_parent_graphic_context" spacing="0"/>
+  </ui-border>
+  <span id="source_label" class="skin-3 small" params="use_parent_graphic_context"></span>
+  <select id="source_menu" class="skin-3" params="input_event_processor use_parent_graphic_context"/>
+  <button id="drop_button" class="skin-3 button-shiny-regular" params="input_event_processor use_parent_graphic_context"></button>
+  <button id="free_button" class="skin-3 button-shiny-regular" params="input_event_processor use_parent_graphic_context"></button>
+  <button id="build_button" class="skin-6 button-shiny-regular" params="input_event_processor use_parent_graphic_context"></button>
+  <button id="stop_button" class="skin-3 button-shiny-regular" params="input_event_processor use_parent_graphic_context"></button>
+  <ui-border id="preview_box" class="skin-15 panel" params="use_parent_graphic_context">
+    <ui-region id="preview_region" params="input_event_processor use_parent_graphic_context">
+      <canvas id="preview" params="use_parent_graphic_context" stretched_x="false" stretched_y="false"/>
+      <span id="preview_note" class="skin-3 small" params="use_parent_graphic_context"/>
+    </ui-region>
+  </ui-border>
+  <ui-border id="log_box" class="skin-15 panel" params="use_parent_graphic_context" hidden>
+    <ui-scrollable-itemlist-vertical id="log_lines" class="skin-100" params="use_parent_graphic_context" spacing="0"/>
+  </ui-border>
+  <ui-border id="settings_box" class="skin-15 panel" params="use_parent_graphic_context" hidden>
+    <span id="settings_title" class="skin-3 weight-bold label" params="use_parent_graphic_context"></span>
+    <span id="tile_label" class="skin-3 small" params="use_parent_graphic_context"></span>
+    <select id="tile_menu" class="skin-3" params="input_event_processor use_parent_graphic_context"/>
+    <span id="placing_label" class="skin-3 small" params="use_parent_graphic_context"></span>
+    <select id="placing_menu" class="skin-3" params="input_event_processor use_parent_graphic_context"/>
+    <span id="moving_label" class="skin-3 small" params="use_parent_graphic_context"></span>
+    <select id="moving_menu" class="skin-3" params="input_event_processor use_parent_graphic_context"/>
+    <span id="wired_label" class="skin-3 small" params="use_parent_graphic_context"></span>
+    <select id="wired_menu" class="skin-3" params="input_event_processor use_parent_graphic_context"/>
+    <span id="checks_label" class="skin-3 small" params="use_parent_graphic_context"></span>
+    <select id="checks_menu" class="skin-3" params="input_event_processor use_parent_graphic_context"/>
+    <input type="checkbox" id="skip_checkbox" class="skin-3" params="input_event_processor use_parent_graphic_context"/>
+    <span id="skip_label" class="skin-3 small" params="use_parent_graphic_context"></span>
+    <input type="checkbox" id="wired_checkbox" class="skin-3" params="input_event_processor use_parent_graphic_context"/>
+    <span id="set_wired_label" class="skin-3 small" params="use_parent_graphic_context"></span>
+    <span id="settings_note" class="skin-3 small wrap" params="use_parent_graphic_context" multiline="true"></span>
+    <button id="usual_button" class="skin-3 button-shiny-regular" params="input_event_processor use_parent_graphic_context"></button>
+  </ui-border>
+  <span id="new_label" class="skin-3 weight-bold label" params="use_parent_graphic_context" overflow_replace="..."></span>
+  <ui-border id="name_box" class="skin-3 field" params="use_parent_graphic_context">
+    <input id="new_name" class="skin-3" max_chars="80" params="input_event_processor use_parent_graphic_context"/>
+  </ui-border>
+  <button id="area_button" class="skin-3 button-shiny-regular" params="input_event_processor use_parent_graphic_context"></button>
+  <button id="room_button" class="skin-3 button-shiny-regular" params="input_event_processor use_parent_graphic_context"></button>
+  <span id="presets_status" class="skin-3 small" params="use_parent_graphic_context" overflow_replace="..."/>
+</ui-window>
+
+<style>
+#presets_window {
+  width: 1002px;
+  height: 546px;
+  --color: #418db0ff;
+}
+
+.label {
+  height: 18px;
+  font-size: 13px;
+  color: #397a91;
+}
+
+.small {
+  height: 17px;
+  font-size: 12px;
+  color: #5a5a5a;
+}
+
+.field {
+  height: 26px;
+  --color: #ffffff00;
+}
+
+.panel {
+  --color: #f0f0f000;
+}
+
+#search_label {
+  left: 14px;
+  top: 14px;
+  width: 70px;
+}
+
+#search_box {
+  left: 86px;
+  top: 10px;
+  width: 224px;
+}
+
+#presets_search {
+  left: 8px;
+  top: 4px;
+  width: 208px;
+  height: 18px;
+  font-size: 12px;
+  color: #000000;
+}
+
+#preset_box {
+  left: 10px;
+  top: 44px;
+  width: 300px;
+  height: 434px;
+}
+
+#presets {
+  left: 6px;
+  top: 6px;
+  width: 290px;
+  height: 422px;
+}
+
+#preset_name {
+  left: 324px;
+  top: 10px;
+  width: 222px;
+}
+
+#preset_facts {
+  left: 324px;
+  top: 27px;
+  width: 222px;
+}
+
+#folder_label {
+  left: 324px;
+  top: 53px;
+  width: 70px;
+}
+
+#folder_menu {
+  left: 398px;
+  top: 49px;
+  width: 270px;
+  height: 24px;
+}
+
+#folder_box {
+  left: 398px;
+  top: 48px;
+  width: 270px;
+}
+
+#folder_name {
+  left: 8px;
+  top: 4px;
+  width: 254px;
+  height: 18px;
+  font-size: 12px;
+  color: #000000;
+}
+
+#need_box {
+  left: 320px;
+  top: 80px;
+  width: 348px;
+  height: 296px;
+}
+
+#needs {
+  left: 6px;
+  top: 6px;
+  width: 338px;
+  height: 284px;
+}
+
+#source_label {
+  left: 324px;
+  top: 387px;
+  width: 70px;
+}
+
+#source_menu {
+  left: 398px;
+  top: 383px;
+  width: 270px;
+  height: 24px;
+}
+
+#drop_button {
+  left: 320px;
+  top: 414px;
+  width: 246px;
+  height: 28px;
+  min-width: 246px;
+  max-width: 246px;
+}
+
+#free_button {
+  left: 574px;
+  top: 414px;
+  width: 94px;
+  height: 28px;
+  min-width: 94px;
+  max-width: 94px;
+}
+
+#build_button {
+  left: 320px;
+  top: 450px;
+  width: 170px;
+  height: 30px;
+  min-width: 170px;
+  max-width: 170px;
+}
+
+#stop_button {
+  left: 498px;
+  top: 450px;
+  width: 170px;
+  height: 30px;
+  min-width: 170px;
+  max-width: 170px;
+}
+
+#preview_box {
+  left: 678px;
+  top: 10px;
+  width: 310px;
+  height: 376px;
+}
+
+#preview_region,
+#preview {
+  left: 0px;
+  top: 0px;
+  width: 310px;
+  height: 376px;
+}
+
+#preview_note {
+  left: 10px;
+  top: 352px;
+  width: 290px;
+}
+
+#log_box {
+  left: 678px;
+  top: 10px;
+  width: 310px;
+  height: 376px;
+}
+
+#log_lines {
+  left: 6px;
+  top: 6px;
+  width: 300px;
+  height: 364px;
+}
+
+#settings_box {
+  left: 678px;
+  top: 10px;
+  width: 310px;
+  height: 376px;
+}
+
+#settings_title {
+  left: 12px;
+  top: 10px;
+  width: 280px;
+}
+
+#tile_label {
+  left: 12px;
+  top: 42px;
+  width: 142px;
+}
+
+#tile_menu {
+  left: 158px;
+  top: 38px;
+  width: 140px;
+  height: 24px;
+}
+
+#placing_label {
+  left: 12px;
+  top: 74px;
+  width: 142px;
+}
+
+#placing_menu {
+  left: 158px;
+  top: 70px;
+  width: 140px;
+  height: 24px;
+}
+
+#moving_label {
+  left: 12px;
+  top: 106px;
+  width: 142px;
+}
+
+#moving_menu {
+  left: 158px;
+  top: 102px;
+  width: 140px;
+  height: 24px;
+}
+
+#wired_label {
+  left: 12px;
+  top: 138px;
+  width: 142px;
+}
+
+#wired_menu {
+  left: 158px;
+  top: 134px;
+  width: 140px;
+  height: 24px;
+}
+
+#checks_label {
+  left: 12px;
+  top: 170px;
+  width: 142px;
+}
+
+#checks_menu {
+  left: 158px;
+  top: 166px;
+  width: 140px;
+  height: 24px;
+}
+
+#skip_checkbox {
+  left: 12px;
+  top: 206px;
+  width: 18px;
+  height: 18px;
+}
+
+#skip_label {
+  left: 34px;
+  top: 208px;
+  width: 262px;
+}
+
+#wired_checkbox {
+  left: 12px;
+  top: 232px;
+  width: 18px;
+  height: 18px;
+}
+
+#set_wired_label {
+  left: 34px;
+  top: 234px;
+  width: 262px;
+}
+
+#settings_note {
+  left: 12px;
+  top: 266px;
+  width: 286px;
+  height: 70px;
+}
+
+#usual_button {
+  left: 12px;
+  top: 342px;
+  width: 286px;
+  height: 28px;
+  min-width: 286px;
+  max-width: 286px;
+}
+
+#log_button {
+  left: 552px;
+  top: 12px;
+  width: 82px;
+  height: 28px;
+  min-width: 82px;
+  max-width: 82px;
+}
+
+#name_region {
+  left: 324px;
+  top: 10px;
+  width: 222px;
+  height: 32px;
+}
+
+#settings_button {
+  left: 640px;
+  top: 12px;
+  width: 28px;
+  height: 28px;
+}
+
+[name=settings_icon] {
+  left: 7px;
+  top: 7px;
+  width: 14px;
+  height: 14px;
+}
+
+#new_label {
+  left: 682px;
+  top: 396px;
+  width: 304px;
+}
+
+#name_box {
+  left: 678px;
+  top: 416px;
+  width: 310px;
+}
+
+#new_name {
+  left: 8px;
+  top: 4px;
+  width: 294px;
+  height: 18px;
+  font-size: 12px;
+  color: #000000;
+}
+
+#area_button {
+  left: 678px;
+  top: 450px;
+  width: 151px;
+  height: 30px;
+  min-width: 151px;
+  max-width: 151px;
+}
+
+#room_button {
+  left: 837px;
+  top: 450px;
+  width: 151px;
+  height: 30px;
+  min-width: 151px;
+  max-width: 151px;
+}
+
+#presets_status {
+  left: 14px;
+  top: 487px;
+  width: 972px;
+}
+</style>

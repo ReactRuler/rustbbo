@@ -47,6 +47,7 @@ fn needed(command: &str) -> Needed {
         "ignore" | "unignore" => Needed::Only(Permission::Interact),
         "roomid" | "visit" => Needed::Only(Permission::Travel),
         "link" | "plugins" | "screenshot" | "ss" => Needed::ThePlayer,
+        "a" | "abort" | "ep" | "exportpreset" | "importpreset" | "ip" | "presets" => Needed::ThePlayer,
         _ => Needed::Nothing,
     }
 }
@@ -87,7 +88,7 @@ mod tests {
         for line in ["hello", ":sit", ":ping", "a :kick"] {
             assert!(commands.admit(line, &speaks), "{line}");
         }
-        for line in [":kick Pip", " :KICK Pip", ":pickall", ":ejectall", ":visit Pip", ":link x/y", ":gift Pip", ":ask"] {
+        for line in [":kick Pip", " :KICK Pip", ":pickall", ":ejectall", ":visit Pip", ":link x/y", ":gift Pip", ":ask", ":ip 4,5"] {
             assert!(!commands.admit(line, &speaks), "{line}");
         }
         assert!(commands.admit(":kick Pip", &reach(&[Permission::Speak, Permission::Moderate], &[])));

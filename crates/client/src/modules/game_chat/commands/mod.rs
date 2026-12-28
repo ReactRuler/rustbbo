@@ -2,8 +2,8 @@ mod completion;
 mod list;
 mod run;
 
+use crate::additions::{CATALOGUE_LINK, PLUGINS_LINK, PRESETS_LINK};
 use crate::modules::game_room::chooser::Kind;
-use crate::additions::{CATALOGUE_LINK, PLUGINS_LINK};
 use crate::scene::screenshot::{Extent, Layer, Options};
 
 pub use self::completion::{Added, Completer, Options as Completions, commands_like};
@@ -177,6 +177,10 @@ pub fn parse(text: &str, caller: &Caller) -> Option<Command> {
         ":link" => Command::Link(arg.to_owned()),
         ":plugins" if arg == CATALOGUE => Command::Link(CATALOGUE_LINK.into()),
         ":plugins" => Command::Link(PLUGINS_LINK.into()),
+        ":presets" => Command::Link(PRESETS_LINK.into()),
+        ":ip" | ":importpreset" => Command::Link(format!("presets/import/{arg}")),
+        ":ep" | ":exportpreset" => Command::Link(format!("presets/export/{arg}")),
+        ":a" | ":abort" => Command::Link("presets/stop".into()),
         ":donate" => Command::Link("selfdonation/open".into()),
         ":wf" | ":wired" => Command::Link("wiredmenu/open".into()),
         ":var" | ":variables" => Command::Link("wiredmenu/open/variable_overview".into()),

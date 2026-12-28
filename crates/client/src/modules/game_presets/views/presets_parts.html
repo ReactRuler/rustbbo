@@ -1,0 +1,132 @@
+<div theme="classic" id="presets_parts" class="absolute">
+  <ui-region id="preset_row" params="input_event_processor use_parent_graphic_context">
+    <ui-border name="row_chosen" class="skin-15" params="use_parent_graphic_context"/>
+    <span name="row_name" class="skin-3" params="use_parent_graphic_context" overflow_replace="..."/>
+    <span name="row_size" class="skin-3" params="use_parent_graphic_context" auto_size="right"/>
+  </ui-region>
+  <ui-region id="folder_row" params="input_event_processor use_parent_graphic_context">
+    <img name="arrow_closed" src="arrow_right_black_png" pivot_point="center" stretched_x="false" stretched_y="false" params="use_parent_graphic_context"/>
+    <img name="arrow_open" src="arrow_down_black_png" pivot_point="center" stretched_x="false" stretched_y="false" params="use_parent_graphic_context"/>
+    <span name="folder_title" class="skin-3 weight-bold" params="use_parent_graphic_context" overflow_replace="..."/>
+    <span name="folder_count" class="skin-3" params="use_parent_graphic_context" auto_size="right"/>
+  </ui-region>
+  <ui-region id="log_row" params="input_event_processor use_parent_graphic_context">
+    <span name="log_text" class="skin-3" params="use_parent_graphic_context" overflow_replace="..."/>
+  </ui-region>
+  <ui-region id="need_row" params="input_event_processor use_parent_graphic_context">
+    <canvas name="need_icon" params="use_parent_graphic_context" stretched_x="false" stretched_y="false"/>
+    <span name="need_name" class="skin-3" params="use_parent_graphic_context" overflow_replace="..."/>
+    <span name="need_count" class="skin-3" params="use_parent_graphic_context" auto_size="right"/>
+  </ui-region>
+</div>
+
+<style>
+#presets_parts {
+  width: 320px;
+  height: 60px;
+}
+
+#preset_row {
+  width: 278px;
+  height: 22px;
+}
+
+[name=row_chosen] {
+  width: 278px;
+  height: 22px;
+  --color: #c3d8df00;
+}
+
+[name=row_name] {
+  left: 8px;
+  top: 3px;
+  width: 210px;
+  height: 17px;
+  font-size: 12px;
+  color: #000000;
+}
+
+[name=row_size] {
+  left: 220px;
+  top: 4px;
+  width: 52px;
+  height: 16px;
+  font-size: 11px;
+  color: #5a5a5a;
+}
+
+#folder_row {
+  width: 278px;
+  height: 22px;
+}
+
+[name=arrow_closed],
+[name=arrow_open] {
+  left: 6px;
+  top: 4px;
+  width: 12px;
+  height: 14px;
+}
+
+[name=folder_title] {
+  left: 22px;
+  top: 3px;
+  width: 196px;
+  height: 17px;
+  font-size: 12px;
+  color: #397a91;
+}
+
+[name=folder_count] {
+  left: 220px;
+  top: 4px;
+  width: 52px;
+  height: 16px;
+  font-size: 11px;
+  color: #5a5a5a;
+}
+
+#log_row {
+  width: 286px;
+  height: 16px;
+}
+
+[name=log_text] {
+  left: 2px;
+  top: 1px;
+  width: 282px;
+  height: 15px;
+  font-size: 11px;
+  color: #3c3c3c;
+}
+
+#need_row {
+  width: 326px;
+  height: 30px;
+}
+
+[name=need_icon] {
+  left: 4px;
+  top: 1px;
+  width: 28px;
+  height: 28px;
+}
+
+[name=need_name] {
+  left: 40px;
+  top: 7px;
+  width: 206px;
+  height: 16px;
+  font-size: 11px;
+  color: #000000;
+}
+
+[name=need_count] {
+  left: 250px;
+  top: 7px;
+  width: 70px;
+  height: 16px;
+  font-size: 11px;
+  color: #5a5a5a;
+}
+</style>
